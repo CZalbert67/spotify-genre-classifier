@@ -1,0 +1,261 @@
+id,title,artist,genre,popularity,danceability,energy,tempo,valence
+223,Lemon,ONE OK ROCK,Japanese,56,0.612,0.811,124.7,0.676
+50,Sweet Light,Coldplay,Rock,52,0.623,0.908,154.3,0.611
+90,Shattered Sky,Cardi B,Hip-Hop,89,0.824,0.675,102.8,0.471
+71,Neon Road,Muse,Rock,69,0.539,0.805,119.6,0.397
+30,Secret Future,Olivia Rodrigo,Pop,81,0.641,0.765,107.2,0.639
+244,Tokyo Drift,Ado,Japanese,76,0.729,0.763,158.5,0.473
+197,Neon Sky,Calvin Harris,Electronic,67,0.69,0.864,137.6,0.612
+181,Blazing Shadows,David Guetta,Electronic,67,0.732,0.81,128.9,0.749
+83,Summer Night,Eminem,Hip-Hop,87,0.84,0.52,85.0,0.508
+87,Neon Fire,Lil Nas X,Hip-Hop,73,0.873,0.632,92.3,0.512
+52,Shattered Echoes,Linkin Park,Rock,72,0.638,0.917,140.6,0.588
+67,Infinite Fire,Maneskin,Rock,77,0.426,0.938,141.8,0.631
+137,Neon Echoes,Karol G,Reggaeton,71,0.9,0.644,100.1,0.616
+195,Electric Fire,Swedish House Mafia,Electronic,62,0.764,0.971,138.0,0.675
+232,Usseewa,Official HIGE DANDISM,Japanese,83,0.635,0.826,166.6,0.506
+189,Wild Light,Tiësto,Electronic,72,0.735,0.894,132.3,0.387
+167,Beautiful Rain,Daft Punk,Electronic,67,0.74,0.761,128.4,0.668
+104,Lost Echoes,Post Malone,Hip-Hop,78,0.764,0.663,87.0,0.623
+11,Dark Echoes,Billie Eilish,Pop,78,0.78,0.67,106.6,0.849
+13,Shining Shadows,Olivia Rodrigo,Pop,83,0.794,0.808,100.3,0.752
+124,Shattered Echoes,Karol G,Reggaeton,98,0.827,0.662,97.3,0.833
+161,Electric Memories,Daddy Yankee,Reggaeton,93,0.835,0.717,88.2,0.664
+65,Dark Silence,Arctic Monkeys,Rock,63,0.548,0.899,122.1,0.579
+207,Kick Back,Fujii Kaze,Japanese,61,0.578,0.652,174.7,0.587
+107,Secret Echoes,Eminem,Hip-Hop,72,0.878,0.583,109.3,0.63
+249,Gurenge (Version 1),Fujii Kaze,Japanese,60,0.595,0.766,123.4,0.454
+215,Gurenge (Version 2),Fujii Kaze,Japanese,67,0.721,0.653,175.2,0.849
+122,Electric Memories,Travis Scott,Hip-Hop,89,0.675,0.743,84.0,0.525
+192,Golden Storm,Tiësto,Electronic,71,0.738,0.97,129.7,0.672
+147,Blazing Future,Ozuna,Reggaeton,77,0.859,0.876,91.5,0.911
+68,Dark Shadows,Muse,Rock,82,0.554,0.926,148.7,0.486
+6,Infinite Sky,Bruno Mars,Pop,86,0.638,0.571,119.8,0.771
+128,Blazing Memories,Maluma,Reggaeton,77,0.873,0.66,94.0,0.673
+3,Shattered Fire,Ariana Grande,Pop,69,0.69,0.633,126.1,0.766
+152,Dark Storm,Anuel AA,Reggaeton,75,0.839,0.771,92.3,0.894
+113,Beautiful Silence,J. Cole,Hip-Hop,78,0.872,0.725,91.0,0.677
+188,Sweet Night,Martin Garrix,Electronic,64,0.867,0.802,138.9,0.558
+157,Wild Silence,J Balvin,Reggaeton,84,0.776,0.683,100.8,0.762
+109,Beautiful Sky,Post Malone,Hip-Hop,93,0.796,0.674,100.3,0.652
+31,Secret Future,Taylor Swift,Pop,79,0.602,0.736,116.9,0.535
+204,Golden Echoes,Kygo,Electronic,67,0.733,0.901,139.4,0.581
+29,Neon Heart,Ariana Grande,Pop,82,0.681,0.832,117.1,0.703
+61,Beautiful Future,Green Day,Rock,70,0.47,0.935,131.1,0.634
+25,Golden Light,Justin Bieber,Pop,69,0.767,0.841,127.8,0.797
+168,Blazing Storm,Swedish House Mafia,Electronic,63,0.787,0.895,131.5,0.637
+238,Silhouette,ONE OK ROCK,Japanese,77,0.554,0.663,174.4,0.571
+233,Racing into the Night,Official HIGE DANDISM,Japanese,67,0.575,0.643,159.6,0.538
+94,Lost Silence,Cardi B,Hip-Hop,86,0.767,0.746,105.9,0.497
+17,Golden Silence,Bruno Mars,Pop,93,0.789,0.576,114.6,0.524
+16,Secret Memories,Ed Sheeran,Pop,84,0.708,0.784,115.9,0.5
+199,Electric Heart,The Chainsmokers,Electronic,70,0.781,0.926,125.6,0.746
+110,Summer Heart,Drake,Hip-Hop,72,0.721,0.623,97.4,0.656
+123,Golden Night,Eminem,Hip-Hop,78,0.662,0.708,95.8,0.661
+149,Secret Voice,Feid,Reggaeton,82,0.763,0.842,102.1,0.797
+130,Midnight Voice,Karol G,Reggaeton,83,0.766,0.627,99.8,0.86
+66,Beautiful Heart,AC/DC,Rock,72,0.596,0.754,131.4,0.448
+58,Beautiful Echoes,Foo Fighters,Rock,83,0.522,0.732,134.3,0.456
+73,Electric Light,AC/DC,Rock,73,0.492,0.816,127.2,0.699
+55,Sweet Night,Foo Fighters,Rock,67,0.496,0.696,120.7,0.466
+53,Shattered Storm,Imagine Dragons,Rock,80,0.586,0.792,123.0,0.399
+235,Shinunoga E-Wa,LiSA,Japanese,60,0.594,0.826,148.4,0.79
+45,Dark Future,Muse,Rock,72,0.527,0.85,126.3,0.579
+119,Summer Sky,Drake,Hip-Hop,78,0.742,0.553,83.7,0.697
+131,Shattered Shadows,Myke Towers,Reggaeton,69,0.864,0.715,102.5,0.901
+95,Blazing Memories,Jack Harlow,Hip-Hop,83,0.711,0.501,101.8,0.693
+221,Kick Back,LiSA,Japanese,69,0.673,0.792,176.4,0.597
+200,Midnight Fire,Martin Garrix,Electronic,59,0.839,0.828,138.8,0.652
+138,Lost Storm,Ozuna,Reggaeton,80,0.825,0.676,100.1,0.636
+141,Beautiful Sky,Karol G,Reggaeton,73,0.818,0.808,93.7,0.747
+86,Neon Dreams,Eminem,Hip-Hop,78,0.783,0.714,85.3,0.582
+15,Shattered Memories,Ed Sheeran,Pop,78,0.702,0.582,118.8,0.795
+246,Tokyo Drift,YOASOBI,Japanese,82,0.502,0.765,120.7,0.662
+165,Beautiful Night,Avicii,Electronic,74,0.688,0.961,129.4,0.682
+120,Summer Light,Cardi B,Hip-Hop,84,0.873,0.514,90.0,0.746
+184,Shattered Silence,David Guetta,Electronic,63,0.877,0.932,124.7,0.548
+198,Infinite Heart,The Chainsmokers,Electronic,69,0.707,0.811,127.3,0.511
+201,Shattered Dreams,Calvin Harris,Electronic,63,0.688,0.914,136.1,0.558
+74,Shining Rain,Muse,Rock,74,0.463,0.686,119.6,0.348
+133,Secret Voice,Maluma,Reggaeton,93,0.812,0.814,96.5,0.858
+38,Summer Silence,Taylor Swift,Pop,73,0.671,0.718,126.2,0.841
+208,Pretender,BABYMETAL,Japanese,82,0.621,0.887,136.7,0.569
+135,Blazing Sky,Myke Towers,Reggaeton,68,0.751,0.844,96.3,0.728
+144,Electric Road,Myke Towers,Reggaeton,82,0.788,0.818,86.5,0.803
+41,Wild Silence,Dua Lipa,Pop,83,0.732,0.67,108.4,0.524
+117,Summer Road,Jack Harlow,Hip-Hop,69,0.746,0.708,84.6,0.545
+136,Golden Heart,Maluma,Reggaeton,95,0.787,0.718,91.8,0.718
+78,Summer Dreams,Imagine Dragons,Rock,78,0.437,0.819,125.2,0.698
+224,Silhouette,ONE OK ROCK,Japanese,60,0.537,0.698,151.2,0.496
+213,Shinunoga E-Wa,YOASOBI,Japanese,79,0.741,0.893,129.5,0.711
+103,Secret Fire,Travis Scott,Hip-Hop,68,0.706,0.615,100.5,0.463
+108,Summer Memories,Drake,Hip-Hop,84,0.859,0.709,105.0,0.716
+242,Silhouette (Version 4),LiSA,Japanese,69,0.538,0.699,142.8,0.783
+121,Infinite Memories,Jack Harlow,Hip-Hop,74,0.698,0.56,106.1,0.515
+96,Infinite Night,Lil Nas X,Hip-Hop,79,0.774,0.597,96.6,0.59
+57,Shining Dreams,Linkin Park,Rock,73,0.475,0.767,154.6,0.634
+216,Blue Bird (Version 1),YOASOBI,Japanese,68,0.575,0.781,175.7,0.584
+49,Infinite Memories,Arctic Monkeys,Rock,69,0.514,0.916,138.8,0.587
+80,Golden Echoes,Arctic Monkeys,Rock,66,0.637,0.712,120.6,0.564
+43,Lost Echoes,Queen,Rock,70,0.429,0.92,119.5,0.318
+51,Dark Shadows,Maneskin,Rock,84,0.413,0.725,152.4,0.483
+1,Summer Heart,Dua Lipa,Pop,85,0.748,0.623,104.2,0.536
+118,Lost Rain,Drake,Hip-Hop,61,0.809,0.561,93.3,0.483
+18,Sweet Light,Harry Styles,Pop,89,0.789,0.6,115.8,0.712
+210,Homura,King Gnu,Japanese,74,0.739,0.841,137.4,0.565
+187,Secret Night,Tiësto,Electronic,61,0.808,0.792,139.3,0.523
+202,Neon Road,Marshmello,Electronic,69,0.799,0.867,130.2,0.546
+160,Wild Shadows,Rauw Alejandro,Reggaeton,94,0.803,0.826,94.4,0.867
+225,Kick Back,Radwimps,Japanese,58,0.702,0.736,150.8,0.633
+125,Electric Storm,Bad Bunny,Reggaeton,80,0.76,0.734,93.0,0.82
+236,Gurenge (Version 5),Fujii Kaze,Japanese,58,0.742,0.767,128.0,0.547
+196,Shattered Storm,Kygo,Electronic,67,0.856,0.864,121.8,0.507
+32,Sweet Future,The Weeknd,Pop,93,0.776,0.814,111.1,0.555
+33,Neon Memories,Justin Bieber,Pop,79,0.602,0.795,109.0,0.732
+47,Neon Echoes,Linkin Park,Rock,72,0.516,0.783,120.7,0.489
+10,Summer Storm,Billie Eilish,Pop,85,0.777,0.743,104.3,0.549
+101,Beautiful Storm,Jack Harlow,Hip-Hop,78,0.658,0.519,98.9,0.722
+222,Dry Flower (Version 4),ONE OK ROCK,Japanese,81,0.728,0.827,168.1,0.78
+127,Lost Echoes,Maluma,Reggaeton,66,0.8,0.742,93.6,0.854
+234,Sparkle (Version 4),ONE OK ROCK,Japanese,75,0.624,0.892,176.5,0.719
+206,Kaikai Kitan,ONE OK ROCK,Japanese,64,0.694,0.876,172.4,0.744
+56,Golden Silence,Green Day,Rock,84,0.497,0.881,157.3,0.308
+134,Summer Shadows,Bad Bunny,Reggaeton,68,0.854,0.784,98.9,0.609
+239,Kaibutsu,Radwimps,Japanese,64,0.729,0.809,162.2,0.609
+173,Lost Voice,Tiësto,Electronic,70,0.775,0.758,132.9,0.464
+217,Shinunoga E-Wa,ONE OK ROCK,Japanese,69,0.617,0.658,126.8,0.515
+35,Electric Dreams,Dua Lipa,Pop,75,0.667,0.589,129.4,0.557
+39,Beautiful Memories,Ed Sheeran,Pop,62,0.776,0.557,122.1,0.616
+171,Wild Road,David Guetta,Electronic,71,0.834,0.919,126.7,0.368
+228,Homura,Fujii Kaze,Japanese,75,0.52,0.889,172.5,0.503
+148,Shining Storm,Feid,Reggaeton,81,0.885,0.766,92.0,0.624
+240,Usseewa,ONE OK ROCK,Japanese,67,0.662,0.693,141.6,0.803
+44,Beautiful Shadows,Foo Fighters,Rock,55,0.491,0.671,143.2,0.432
+63,Neon Silence,Maneskin,Rock,75,0.575,0.88,118.4,0.543
+172,Sweet Voice,Kygo,Electronic,64,0.876,0.86,123.6,0.404
+166,Neon Dreams,David Guetta,Electronic,70,0.684,0.8,123.0,0.726
+106,Summer Fire,Eminem,Hip-Hop,71,0.755,0.585,110.0,0.699
+75,Sweet Silence,Foo Fighters,Rock,78,0.585,0.733,139.5,0.604
+4,Electric Night,Ariana Grande,Pop,90,0.791,0.651,102.8,0.534
+220,Silhouette,BABYMETAL,Japanese,62,0.503,0.796,161.6,0.475
+243,Pretender,Radwimps,Japanese,74,0.742,0.793,149.4,0.517
+162,Golden Light,Anuel AA,Reggaeton,88,0.899,0.755,87.1,0.871
+185,Shining Memories,Tiësto,Electronic,73,0.706,0.953,121.3,0.509
+91,Shining Future,Lil Nas X,Hip-Hop,69,0.678,0.772,98.3,0.484
+154,Dark Voice,Ozuna,Reggaeton,86,0.898,0.693,96.7,0.645
+7,Shining Light,The Weeknd,Pop,80,0.633,0.657,120.1,0.746
+156,Dark Light,Maluma,Reggaeton,72,0.766,0.788,95.2,0.606
+105,Blazing Memories,Lil Nas X,Hip-Hop,74,0.857,0.69,84.7,0.555
+132,Golden Rain,Ozuna,Reggaeton,80,0.803,0.629,95.1,0.65
+180,Shattered Sky,The Chainsmokers,Electronic,59,0.743,0.814,139.2,0.36
+143,Neon Storm,Myke Towers,Reggaeton,82,0.765,0.836,89.9,0.788
+115,Shattered Sky,Cardi B,Hip-Hop,75,0.701,0.518,104.7,0.718
+229,Homura (Version 5),Ado,Japanese,61,0.682,0.667,120.2,0.459
+182,Infinite Heart,Kygo,Electronic,75,0.715,0.914,139.9,0.674
+23,Summer Light,Taylor Swift,Pop,68,0.612,0.768,124.0,0.538
+34,Neon Silence,The Weeknd,Pop,68,0.641,0.74,107.9,0.671
+27,Dark Memories,Justin Bieber,Pop,69,0.732,0.696,105.7,0.576
+212,Zenzenzense,Official HIGE DANDISM,Japanese,61,0.513,0.872,133.5,0.543
+164,Secret Silence,Daddy Yankee,Reggaeton,95,0.919,0.705,85.6,0.898
+114,Summer Rain,Cardi B,Hip-Hop,78,0.738,0.679,91.1,0.636
+79,Wild Memories,Queen,Rock,69,0.495,0.923,124.9,0.535
+2,Neon Fire,Dua Lipa,Pop,66,0.606,0.616,115.2,0.509
+24,Sweet Fire,Ed Sheeran,Pop,89,0.656,0.625,127.7,0.655
+28,Golden Echoes,Harry Styles,Pop,70,0.701,0.806,104.7,0.836
+93,Blazing Road,Eminem,Hip-Hop,72,0.767,0.577,105.0,0.743
+82,Infinite Storm,Arctic Monkeys,Rock,69,0.572,0.927,149.4,0.55
+219,Sparkle,Ado,Japanese,69,0.619,0.881,120.4,0.603
+179,Lost Echoes,Calvin Harris,Electronic,76,0.801,0.906,139.0,0.499
+205,Dark Echoes,The Chainsmokers,Electronic,64,0.71,0.907,120.6,0.729
+178,Dark Light,Avicii,Electronic,74,0.871,0.783,132.2,0.663
+40,Midnight Fire,Dua Lipa,Pop,64,0.772,0.617,124.5,0.661
+69,Secret Voice,Foo Fighters,Rock,70,0.608,0.676,154.1,0.398
+209,Tokyo Drift,King Gnu,Japanese,63,0.62,0.768,176.1,0.739
+19,Dark Rain,Billie Eilish,Pop,71,0.799,0.745,113.1,0.681
+64,Infinite Night,Muse,Rock,82,0.427,0.658,125.6,0.571
+76,Secret Night,Muse,Rock,74,0.404,0.81,123.7,0.69
+159,Neon Memories,J Balvin,Reggaeton,98,0.873,0.612,92.3,0.83
+22,Beautiful Storm,Billie Eilish,Pop,76,0.638,0.579,112.9,0.648
+98,Beautiful Fire,J. Cole,Hip-Hop,89,0.877,0.722,99.6,0.453
+170,Golden Fire,Kygo,Electronic,65,0.689,0.839,127.5,0.649
+150,Shattered Memories,Bad Bunny,Reggaeton,81,0.826,0.827,98.0,0.703
+175,Shining Sky,Tiësto,Electronic,64,0.733,0.769,128.5,0.522
+48,Secret Heart,Foo Fighters,Rock,65,0.568,0.717,120.0,0.31
+111,Dark Fire,Travis Scott,Hip-Hop,80,0.696,0.72,106.3,0.528
+97,Wild Road,Post Malone,Hip-Hop,91,0.782,0.565,103.3,0.415
+142,Lost Echoes,Daddy Yankee,Reggaeton,69,0.871,0.717,87.3,0.607
+92,Shattered Fire,Kendrick Lamar,Hip-Hop,82,0.702,0.736,83.4,0.731
+59,Dark Night,Maneskin,Rock,75,0.63,0.944,136.7,0.663
+126,Midnight Future,Karol G,Reggaeton,86,0.805,0.642,87.5,0.8
+116,Sweet Dreams,Drake,Hip-Hop,70,0.72,0.638,82.9,0.711
+250,Racing into the Night,BABYMETAL,Japanese,76,0.744,0.892,173.7,0.818
+163,Beautiful Night,Feid,Reggaeton,80,0.826,0.744,101.6,0.629
+8,Summer Night,Justin Bieber,Pop,82,0.746,0.599,111.4,0.846
+84,Electric Storm,Kendrick Lamar,Hip-Hop,80,0.758,0.585,92.1,0.495
+227,Lemon (Version 4),YOASOBI,Japanese,54,0.572,0.654,128.1,0.707
+153,Summer Echoes,Bad Bunny,Reggaeton,85,0.884,0.781,86.3,0.63
+158,Shattered Dreams,Myke Towers,Reggaeton,67,0.899,0.773,96.9,0.649
+155,Neon Road,Karol G,Reggaeton,95,0.803,0.705,100.8,0.86
+88,Lost Road,Lil Nas X,Hip-Hop,79,0.716,0.765,104.4,0.593
+226,Idol (Version 4),LiSA,Japanese,67,0.704,0.824,154.7,0.468
+60,Midnight Light,Green Day,Rock,66,0.434,0.789,112.5,0.452
+112,Sweet Rain,Lil Nas X,Hip-Hop,79,0.872,0.583,106.1,0.681
+26,Wild Voice,Billie Eilish,Pop,68,0.78,0.599,100.1,0.637
+14,Electric Memories,The Weeknd,Pop,85,0.622,0.68,113.6,0.834
+89,Secret Heart,J. Cole,Hip-Hop,79,0.849,0.731,80.0,0.704
+191,Golden Heart,Calvin Harris,Electronic,70,0.87,0.927,125.3,0.434
+129,Lost Road,Karol G,Reggaeton,86,0.803,0.688,90.1,0.905
+21,Shattered Silence,Olivia Rodrigo,Pop,79,0.734,0.614,104.0,0.827
+186,Lost Memories,The Chainsmokers,Electronic,65,0.845,0.767,139.4,0.607
+177,Infinite Future,Martin Garrix,Electronic,65,0.803,0.85,132.8,0.667
+203,Golden Sky,Martin Garrix,Electronic,77,0.815,0.975,131.7,0.669
+36,Shattered Dreams,Taylor Swift,Pop,88,0.615,0.815,127.1,0.691
+190,Neon Night,Avicii,Electronic,72,0.812,0.916,132.1,0.687
+194,Beautiful Sky,Tiësto,Electronic,64,0.792,0.823,129.3,0.457
+99,Midnight Voice,Lil Nas X,Hip-Hop,71,0.673,0.755,80.5,0.45
+85,Neon Dreams,J. Cole,Hip-Hop,97,0.819,0.669,80.8,0.48
+139,Summer Echoes,Anuel AA,Reggaeton,87,0.84,0.686,89.4,0.915
+174,Beautiful Sky,The Chainsmokers,Electronic,80,0.858,0.921,137.9,0.505
+100,Lost Light,Kendrick Lamar,Hip-Hop,71,0.846,0.739,105.8,0.533
+245,Zenzenzense (Version 1),Ado,Japanese,75,0.502,0.752,142.4,0.697
+214,Blue Bird,King Gnu,Japanese,55,0.571,0.618,166.1,0.711
+146,Neon Night,Karol G,Reggaeton,88,0.78,0.816,94.9,0.841
+62,Golden Sky,Foo Fighters,Rock,56,0.563,0.884,142.6,0.602
+241,Racing into the Night,Official HIGE DANDISM,Japanese,63,0.593,0.724,153.8,0.539
+42,Shattered Fire,Queen,Rock,62,0.483,0.658,153.9,0.404
+77,Sweet Light,Maneskin,Rock,71,0.426,0.654,124.2,0.491
+247,Kaibutsu (Version 1),ONE OK ROCK,Japanese,64,0.537,0.658,151.6,0.776
+102,Summer Road,Kendrick Lamar,Hip-Hop,85,0.752,0.694,107.1,0.416
+230,Matsuri,Fujii Kaze,Japanese,65,0.706,0.674,140.8,0.56
+183,Shattered Shadows,Marshmello,Electronic,77,0.858,0.946,134.2,0.721
+211,Pretender,Radwimps,Japanese,66,0.553,0.848,136.3,0.675
+193,Midnight Road,Calvin Harris,Electronic,64,0.712,0.846,129.3,0.486
+37,Sweet Fire,Ed Sheeran,Pop,68,0.608,0.659,128.0,0.84
+151,Golden Storm,Karol G,Reggaeton,84,0.888,0.834,104.6,0.627
+54,Shattered Storm,Foo Fighters,Rock,66,0.469,0.673,124.3,0.409
+5,Beautiful Dreams,Harry Styles,Pop,89,0.707,0.842,111.4,0.693
+81,Midnight Night,Coldplay,Rock,67,0.502,0.857,133.5,0.313
+218,Racing into the Night,LiSA,Japanese,70,0.642,0.827,130.5,0.792
+46,Summer Fire,Imagine Dragons,Rock,66,0.554,0.74,137.4,0.3
+9,Summer Sky,Dua Lipa,Pop,85,0.646,0.56,109.5,0.594
+169,Sweet Light,David Guetta,Electronic,75,0.785,0.833,139.1,0.568
+145,Beautiful Sky,Myke Towers,Reggaeton,75,0.874,0.829,101.3,0.676
+140,Midnight Dreams,Anuel AA,Reggaeton,82,0.877,0.649,92.6,0.825
+231,Idol (Version 2),Official HIGE DANDISM,Japanese,76,0.517,0.778,146.8,0.719
+72,Wild Road,Maneskin,Rock,59,0.561,0.797,149.6,0.337
+248,Homura,Radwimps,Japanese,83,0.641,0.897,133.6,0.724
+176,Secret Light,Marshmello,Electronic,65,0.741,0.889,128.5,0.626
+20,Secret Dreams,Bruno Mars,Pop,68,0.711,0.727,100.2,0.748
+237,Dry Flower (Version 1),ONE OK ROCK,Japanese,81,0.681,0.657,136.1,0.719
+12,Golden Voice,Taylor Swift,Pop,74,0.631,0.598,120.4,0.709
+70,Lost Sky,Coldplay,Rock,67,0.524,0.748,134.4,0.442
+251,Test Song,Test Artist,Japanese,80,0.7,0.75,130.0,0.6
+252,Mariposa Traicionera,Mana,Rock,88,0.549,0.905,127.3,0.607
+253,No-Info Song,No-Info Artist,Rock,64,0.574,0.911,142.5,0.371
+254,balalaika,9Lana,Pop,63,0.731,0.673,124.2,0.649
+255,Rabbit Hole,DECO*27,Japanese,63,0.651,0.62,171.6,0.504
+256,Be the one,Dua Lipa,Pop,71,0.734,0.758,105.1,0.649
+257,Thriller,Michael Jackson,Pop,80,0.743,0.825,100.9,0.599
+258,Beat it,Michael Jackson,Pop,69,0.792,0.689,119.2,0.525
+259,Mirror,Ado,Japanese,64,0.586,0.649,167.8,0.478
+260,Arde el cielo,Mana,Rock,86,0.554,0.834,121.6,0.302

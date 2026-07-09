@@ -1,0 +1,22 @@
+# Python
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Astro & Node
+frontend/node_modules/
+frontend/.astro/
+frontend/dist/
+package-lock.json
+
+# IDEs & System
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

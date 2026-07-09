@@ -1,0 +1,49 @@
+|--- tempo <= 119.35
+|   |--- tempo <= 102.65
+|   |   |--- danceability <= 0.75
+|   |   |   |--- valence <= 0.74
+|   |   |   |   |--- class: Hip-Hop
+|   |   |   |--- valence >  0.74
+|   |   |   |   |--- class: Pop
+|   |   |--- danceability >  0.75
+|   |   |   |--- valence <= 0.60
+|   |   |   |   |--- class: Hip-Hop
+|   |   |   |--- valence >  0.60
+|   |   |   |   |--- energy <= 0.61
+|   |   |   |   |   |--- class: Hip-Hop
+|   |   |   |   |--- energy >  0.61
+|   |   |   |   |   |--- class: Reggaeton
+|   |--- tempo >  102.65
+|   |   |--- danceability <= 0.81
+|   |   |   |--- energy <= 0.58
+|   |   |   |   |--- class: Hip-Hop
+|   |   |   |--- energy >  0.58
+|   |   |   |   |--- danceability <= 0.52
+|   |   |   |   |   |--- class: Rock
+|   |   |   |   |--- danceability >  0.52
+|   |   |   |   |   |--- class: Pop
+|   |   |--- danceability >  0.81
+|   |   |   |--- class: Hip-Hop
+|--- tempo >  119.35
+|   |--- danceability <= 0.68
+|   |   |--- valence <= 0.45
+|   |   |   |--- class: Rock
+|   |   |--- valence >  0.45
+|   |   |   |--- danceability <= 0.50
+|   |   |   |   |--- class: Rock
+|   |   |   |--- danceability >  0.50
+|   |   |   |   |--- energy <= 0.90
+|   |   |   |   |   |--- class: Japanese
+|   |   |   |   |--- energy >  0.90
+|   |   |   |   |   |--- class: Rock
+|   |--- danceability >  0.68
+|   |   |--- tempo <= 140.35
+|   |   |   |--- energy <= 0.76
+|   |   |   |   |--- class: Pop
+|   |   |   |--- energy >  0.76
+|   |   |   |   |--- valence <= 0.77
+|   |   |   |   |   |--- class: Electronic
+|   |   |   |   |--- valence >  0.77
+|   |   |   |   |   |--- class: Pop
+|   |   |--- tempo >  140.35
+|   |   |   |--- class: Japanese

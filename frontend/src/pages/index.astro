@@ -1,0 +1,1106 @@
+---
+// src/pages/index.astro
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Data Analysis Module - ECBD</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" is:inline></script>
+
+    <style is:global>
+        :root {
+            --bg-base: #121212;
+            --bg-nav: #000000;
+            --bg-card: #181818;
+            --bg-card-hover: #282828;
+            --spotify-green: #1DB954;
+            --spotify-green-hover: #1ed760;
+            --text-main: #FFFFFF;
+            --text-muted: #B3B3B3;
+            --border-color: #2a2a2a;
+            --glass-bg: rgba(24, 24, 24, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--bg-card-hover) var(--bg-base);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Sidebar/Navigation Layout */
+        .app-container {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 900px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--bg-nav);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-right: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            color: var(--spotify-green);
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--text-main);
+            background-color: var(--bg-card-hover);
+        }
+
+        .nav-item.active {
+            border-left: 4px solid var(--spotify-green);
+            padding-left: 12px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            overflow-y: auto;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #1e321b 0%, #121212 100%);
+            border-radius: 8px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(29, 185, 84, 0.15) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .hero-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--spotify-green);
+            font-weight: 700;
+        }
+
+        .hero-title {
+            font-size: 36px;
+            line-height: 1.2;
+            z-index: 2;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            max-width: 800px;
+            z-index: 2;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Grid Layout for Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 1100px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            transition: border-color 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        /* Metrics grid */
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .stats-summary {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .metric-box {
+            background-color: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 24px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--spotify-green);
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Forms and Controls */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        input[type="range"] {
+            flex-grow: 1;
+            accent-color: var(--spotify-green);
+            height: 4px;
+            background: #404040;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .slider-val {
+            font-family: monospace;
+            font-size: 14px;
+            color: var(--text-main);
+            min-width: 48px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            background-color: var(--bg-card-hover);
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            border-radius: 4px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--spotify-green);
+            box-shadow: 0 0 0 2px rgba(29, 185, 84, 0.2);
+        }
+
+        .btn {
+            background-color: var(--spotify-green);
+            color: #000000;
+            border: none;
+            padding: 14px 28px;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: var(--spotify-green-hover);
+            transform: scale(1.02);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Predictor Results */
+        .predict-result-box {
+            background: linear-gradient(135deg, rgba(29, 185, 84, 0.1) 0%, rgba(24, 24, 24, 0.8) 100%);
+            border: 1px dashed var(--spotify-green);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 24px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .predicted-genre {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--spotify-green);
+            font-family: 'Outfit', sans-serif;
+            text-shadow: 0 0 15px rgba(29, 185, 84, 0.3);
+            letter-spacing: -0.01em;
+        }
+
+        /* Songs Table Styling */
+        .table-container {
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: var(--bg-nav);
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 14px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            color: var(--text-muted);
+        }
+
+        tr:hover td {
+            color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .song-title-col {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .genre-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background-color: rgba(255,255,255,0.05);
+            color: var(--text-main);
+        }
+
+        .genre-badge.pop { background-color: rgba(255, 87, 87, 0.15); color: #ff5757; }
+        .genre-badge.rock { background-color: rgba(52, 152, 219, 0.15); color: #3498db; }
+        .genre-badge.hip-hop { background-color: rgba(155, 89, 182, 0.15); color: #9b59b6; }
+        .genre-badge.reggaeton { background-color: rgba(241, 196, 15, 0.15); color: #f1c40f; }
+        .genre-badge.electronic { background-color: rgba(46, 204, 113, 0.15); color: #2ecc71; }
+        .genre-badge.japanese { background-color: rgba(231, 76, 60, 0.15); color: #e74c3c; }
+
+        /* Autocomplete suggestions */
+        .suggestion-item {
+            padding: 10px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .suggestion-item:hover {
+            background-color: var(--spotify-green);
+            color: #000000 !important;
+        }
+        .suggestion-item:hover .artist-tag {
+            color: #000000 !important;
+        }
+        .suggestion-item .artist-tag {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Notification toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--bg-card-hover);
+            color: var(--text-main);
+            border-left: 4px solid var(--spotify-green);
+            padding: 16px 24px;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transform: translateY(150%);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 24px 40px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            background-color: var(--bg-nav);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <span class="logo-icon" style="display: flex; align-items: center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--spotify-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-music"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </span>
+                <span class="logo-text">Spotify ECBD</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#stats" class="nav-item active" id="nav-stats-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="10" rx="1"/><rect width="7" height="5" x="3" y="14" rx="1"/></svg>
+                    Dashboard
+                </a>
+                <a href="#predict" class="nav-item" id="nav-predict-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+                    Predicción Árbol
+                </a>
+                <a href="#tree" class="nav-item" id="nav-tree-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-network"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4"/><path d="M12 12H5v4"/><path d="M12 12h7v4"/></svg>
+                    Estructura Árbol
+                </a>
+                <a href="#add" class="nav-item" id="nav-add-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-circle"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                    Integración Datos
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="dashboard-top">
+            
+            <!-- Hero Banner -->
+            <section class="hero-banner">
+                <div class="hero-tag">Módulo de Análisis de Datos</div>
+                <h1 class="hero-title">Predicción y Clasificación de Géneros Musicales en Spotify</h1>
+                <p class="hero-desc">
+                    Actividad ECBD Unidad III - Análisis Supervisado. Desarrollado con <strong>FastAPI, Astro y Árbol de Decisión Classifier</strong>.
+                    El sistema clasifica géneros musicales a partir de parámetros de audio e identifica qué géneros son los más escuchados y sus principales éxitos, exportando el modelo en formato <strong>ONNX</strong> para optimizar su inferencia.
+                </p>
+            </section>
+
+            <!-- KPI Metric Summary -->
+            <section class="stats-summary">
+                <div class="metric-box">
+                    <div class="metric-value" id="kpi-total-songs">-</div>
+                    <div class="metric-label">Canciones Dataset</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value" id="kpi-popular-genre">-</div>
+                    <div class="metric-label">Género Top (Popularidad)</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value" id="kpi-avg-dance">-</div>
+                    <div class="metric-label">Bailabilidad Promedio</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value" id="kpi-avg-energy">-</div>
+                    <div class="metric-label">Energía Promedio</div>
+                </div>
+            </section>
+
+            <!-- Dashboard Grid: Statistics & Predictions -->
+            <div class="dashboard-grid">
+                
+                <!-- Card 1: Genre Popularity (Chart) -->
+                <section class="card" id="stats-section">
+                    <div class="card-title" style="display: flex; flex-direction: column; gap: 4px;">
+                        <span style="display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--spotify-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-3"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                            Popularidad Promedio por Género
+                        </span>
+                        <small style="color: var(--text-muted); font-size: 11px;">Géneros más escuchados</small>
+                    </div>
+                    <div style="position: relative; height: 300px; width: 100%;">
+                        <canvas id="genreChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Card 2: Interactive Predictor -->
+                <section class="card" id="predict-section">
+                    <div class="card-title" style="display: flex; flex-direction: column; gap: 4px;">
+                        <span style="display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--spotify-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-horizontal"><line x1="4" x2="20" y1="5" y2="5"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="19" y2="19"/><circle cx="8" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="19" r="2"/></svg>
+                            Predicción con Árbol de Decisión
+                        </span>
+                        <small style="color: var(--text-muted); font-size: 11px;">Inferencia ONNX</small>
+                    </div>
+
+
+                    
+                    <form id="predict-form">
+                        <!-- Danceability Slider -->
+                        <div class="form-group">
+                            <div style="display:flex; justify-content:space-between;">
+                                <label for="danceability">Bailabilidad (Danceability)</label>
+                                <span class="slider-val" id="val-danceability">0.70</span>
+                            </div>
+                            <div class="slider-container">
+                                <span>🕺</span>
+                                <input type="range" id="danceability" min="0.0" max="1.0" step="0.01" value="0.70">
+                                <span>💃</span>
+                            </div>
+                        </div>
+
+                        <!-- Energy Slider -->
+                        <div class="form-group">
+                            <div style="display:flex; justify-content:space-between;">
+                                <label for="energy">Energía (Energy)</label>
+                                <span class="slider-val" id="val-energy">0.75</span>
+                            </div>
+                            <div class="slider-container">
+                                <span>💤</span>
+                                <input type="range" id="energy" min="0.0" max="1.0" step="0.01" value="0.75">
+                                <span>🔥</span>
+                            </div>
+                        </div>
+
+                        <!-- Tempo Slider -->
+                        <div class="form-group">
+                            <div style="display:flex; justify-content:space-between;">
+                                <label for="tempo">BPM (Tempo)</label>
+                                <span class="slider-val" id="val-tempo">125.0</span>
+                            </div>
+                            <div class="slider-container">
+                                <span>🐢</span>
+                                <input type="range" id="tempo" min="60" max="200" step="1" value="125">
+                                <span>⚡</span>
+                            </div>
+                        </div>
+
+                        <!-- Valence Slider -->
+                        <div class="form-group">
+                            <div style="display:flex; justify-content:space-between;">
+                                <label for="valence">Positividad (Valence)</label>
+                                <span class="slider-val" id="val-valence">0.55</span>
+                            </div>
+                            <div class="slider-container">
+                                <span>😢</span>
+                                <input type="range" id="valence" min="0.0" max="1.0" step="0.01" value="0.55">
+                                <span>😊</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn" id="btn-predict">Clasificar Género</button>
+                    </form>
+
+                    <!-- Prediction Result Output -->
+                    <div class="predict-result-box">
+                        <div style="font-size: 12px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.1em;">Género Musical Predicho</div>
+                        <div class="predicted-genre" id="prediction-output">Presiona Clasificar</div>
+                        
+                        <!-- Recommended Song Output -->
+                        <div id="recommendation-output" style="margin-top: 16px; font-size: 13px; color: var(--text-muted); display: none; line-height: 1.5; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 12px; width: 100%;">
+                            <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--spotify-green);">Canción Recomendada del Dataset (Más Cercana):</span><br>
+                            <strong id="rec-title-artist" style="color: var(--text-main); font-size: 15px; display: block; margin: 4px 0;">-</strong>
+                            <span id="rec-metrics" style="font-size: 12px; color: var(--text-muted);">-</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tree Diagram Section -->
+            <section class="card" id="tree-section" style="margin-top: 8px;">
+                <div class="card-title" style="display: flex; flex-direction: column; gap: 4px;">
+                    <span style="display: flex; align-items: center; gap: 8px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--spotify-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-network"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4"/><path d="M12 12H5v4"/><path d="M12 12h7v4"/></svg>
+                        Estructura y Reglas del Árbol de Decisión
+                    </span>
+                    <small style="color: var(--text-muted); font-size: 11px;">Diagrama Visual & Reglas de Clasificación</small>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start;">
+                    <!-- Visual Tree Diagram -->
+                    <div>
+                        <div style="font-size: 12px; text-transform: uppercase; color: var(--spotify-green); letter-spacing: 0.1em; margin-bottom: 12px; font-weight:600;">Esquema Gráfico (Dendrograma)</div>
+                        <div style="background-color: #121212; border: 1px solid var(--border-color); border-radius: 6px; padding: 16px; display: flex; justify-content: center; align-items: center; overflow: hidden; min-height: 350px;">
+                            <img src="/api/tree_image" alt="Diagrama del Árbol de Decisión" style="max-width: 100%; height: auto; border-radius: 4px;" id="tree-image-el">
+                        </div>
+                        <div style="margin-top: 10px; text-align: right;">
+                            <a href="/api/tree_image" target="_blank" class="btn" style="display: inline-flex; width: auto; padding: 8px 16px; font-size: 12px; background-color: var(--bg-card-hover); border: 1px solid var(--border-color); color: var(--text-main); text-decoration: none; border-radius: 20px;">🔍 Ampliar Diagrama (Nueva Pestaña)</a>
+                        </div>
+                    </div>
+
+                    <!-- Textual Decision Rules -->
+                    <div>
+                        <div style="font-size: 12px; text-transform: uppercase; color: var(--spotify-green); letter-spacing: 0.1em; margin-bottom: 12px; font-weight:600;">Reglas de Decisión Lógicas (ASCII)</div>
+                        <div style="background-color: #0b0b0b; border: 1px solid var(--border-color); border-radius: 6px; padding: 16px; height: 350px; overflow-y: auto; font-family: 'Courier New', Courier, monospace; font-size: 12px; color: #B3B3B3; white-space: pre; scrollbar-width: thin;" id="tree-rules-output">
+                            Cargando reglas del árbol...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Songs List & Add Song Form Grid -->
+            <div class="dashboard-grid">
+                
+                <!-- Songs List Table -->
+                <section class="card">
+                    <div class="card-title" style="display: flex; flex-direction: column; gap: 4px;">
+                        <span style="display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--spotify-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-music"><path d="M21 15V6M18 8h3"/><path d="M12 12H3M16 6H3M12 18H3"/><circle cx="16" cy="16" r="3"/></svg>
+                            Lista de Canciones del Dataset
+                        </span>
+                        <small style="color: var(--text-muted); font-size: 11px;">Últimos 100 registros</small>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Artista</th>
+                                    <th>Género</th>
+                                    <th>Pop.</th>
+                                    <th>Bailabilidad</th>
+                                    <th>Energía</th>
+                                    <th>BPM</th>
+                                </tr>
+                            </thead>
+                            <tbody id="songs-table-body">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">Cargando canciones...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Add Song Form (Data Integration) -->
+                <section class="card" id="add-section">
+                    <div class="card-title" style="display: flex; flex-direction: column; gap: 4px;">
+                        <span style="display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--spotify-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-circle"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                            Integración de Datos (Añadir Canción)
+                        </span>
+                        <small style="color: var(--text-muted); font-size: 11px;">Almacenamiento en caliente & Reentrenamiento</small>
+                    </div>
+                    
+                    <form id="add-song-form">
+                        <div class="form-group">
+                            <label for="new-title">Título de la Canción</label>
+                            <input type="text" id="new-title" placeholder="Ej: Idol" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="new-artist">Artista</label>
+                            <input type="text" id="new-artist" placeholder="Ej: YOASOBI" required>
+                        </div>
+
+                        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div>
+                                <label for="new-genre">Género real</label>
+                                <select id="new-genre" required>
+                                    <option value="Pop">Pop</option>
+                                    <option value="Rock">Rock</option>
+                                    <option value="Hip-Hop">Hip-Hop</option>
+                                    <option value="Reggaeton">Reggaeton</option>
+                                    <option value="Electronic">Electronic</option>
+                                    <option value="Japanese">Japanese</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="new-popularity">Popularidad (0-100)</label>
+                                <input type="text" id="new-popularity" placeholder="Ej: Autogenerado" style="padding: 12px 16px;">
+                            </div>
+                        </div>
+
+                        <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600;">CARACTERÍSTICAS DE AUDIO</div>
+                        <div style="font-size: 11px; color: var(--spotify-green); margin-bottom: 12px; font-style: italic;">*(Opcional: si los dejas vacíos, se generarán valores realistas basados en el género)*</div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                            <div>
+                                <label for="new-danceability">Bailabilidad (0-1)</label>
+                                <input type="text" id="new-danceability" placeholder="Ej: Autogenerado">
+                            </div>
+                            <div>
+                                <label for="new-energy">Energía (0-1)</label>
+                                <input type="text" id="new-energy" placeholder="Ej: Autogenerado">
+                            </div>
+                            <div>
+                                <label for="new-tempo">Tempo (BPM)</label>
+                                <input type="text" id="new-tempo" placeholder="Ej: Autogenerado">
+                            </div>
+                            <div>
+                                <label for="new-valence">Positividad (0-1)</label>
+                                <input type="text" id="new-valence" placeholder="Ej: Autogenerado">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn" style="background-color: transparent; border: 2px solid var(--spotify-green); color: var(--text-main);">Guardar & Reentrenar Modelo</button>
+                    </form>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast-notification">
+        <span style="font-size: 20px;">✓</span>
+        <span id="toast-message">Operación realizada con éxito</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div>Extracción de Conocimientos de Bases de Datos - Actividad ECBD</div>
+        <div>Grupo: Proyecto Integrado (FastAPI + Astro)</div>
+    </footer>
+
+    <!-- Interactive Client JS -->
+    <script is:inline>
+        // API Base URL (FastAPI running locally)
+        const API_URL = "";
+
+        // UI Sliders Logic
+        const sliders = ["danceability", "energy", "tempo", "valence"];
+        sliders.forEach(sliderId => {
+            const slider = document.getElementById(sliderId);
+            const display = document.getElementById(`val-${sliderId}`);
+            if (slider && display) {
+                slider.addEventListener("input", (e) => {
+                    let val = parseFloat(e.target.value);
+                    display.innerText = sliderId === "tempo" ? val.toFixed(1) : val.toFixed(2);
+                });
+            }
+        });
+
+        // Toast Notification helper
+        function showToast(message) {
+            const toast = document.getElementById("toast-notification");
+            const toastMsg = document.getElementById("toast-message");
+            toastMsg.innerText = message;
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3000);
+        }
+
+        // Global Chart Instance
+        let genreChart = null;
+
+        // Load dashboard stats
+
+        // Load dashboard stats
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_URL}/api/stats`);
+                if (!response.ok) throw new Error("No se pudieron obtener estadísticas.");
+                const data = await response.json();
+
+
+
+                // Update KPIs
+                document.getElementById("kpi-total-songs").innerText = data.total_songs;
+                document.getElementById("kpi-avg-dance").innerText = data.avg_danceability.toFixed(2);
+                document.getElementById("kpi-avg-energy").innerText = data.avg_energy.toFixed(2);
+                
+                // Find most popular genre
+                let bestGenre = "-";
+                let bestPop = -1;
+                for (const [genre, pop] of Object.entries(data.avg_popularity_by_genre)) {
+                    if (pop > bestPop) {
+                        bestPop = pop;
+                        bestGenre = genre;
+                    }
+                }
+                document.getElementById("kpi-popular-genre").innerText = `${bestGenre} (${bestPop.toFixed(0)})`;
+
+                // Render Chart.js
+                const ctx = document.getElementById('genreChart').getContext('2d');
+                
+                // Destroy old instance if exists
+                if (genreChart) {
+                    genreChart.destroy();
+                }
+
+                const sortedGenres = Object.entries(data.avg_popularity_by_genre)
+                    .sort((a, b) => b[1] - a[1]);
+                const labels = sortedGenres.map(x => x[0]);
+                const values = sortedGenres.map(x => x[1]);
+
+                genreChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Popularidad Promedio',
+                            data: values,
+                            backgroundColor: [
+                                'rgba(255, 87, 87, 0.6)',    // Pop
+                                'rgba(52, 152, 219, 0.6)',   // Rock
+                                'rgba(155, 89, 182, 0.6)',   // Hip-Hop
+                                'rgba(241, 196, 15, 0.6)',   // Reggaeton
+                                'rgba(46, 204, 113, 0.6)',   // Electronic
+                                'rgba(231, 76, 60, 0.6)'     // Japanese
+                            ],
+                            borderColor: [
+                                '#ff5757', '#3498db', '#9b59b6', '#f1c40f', '#2ecc71', '#e74c3c'
+                            ],
+                            borderWidth: 1.5,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                grid: { color: '#222222' },
+                                ticks: { color: '#B3B3B3' },
+                                min: 0,
+                                max: 100
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { color: '#B3B3B3' }
+                            }
+                        }
+                    }
+                });
+
+                // Load songs table
+                const tableBody = document.getElementById("songs-table-body");
+                tableBody.innerHTML = "";
+                data.songs.slice(0, 100).forEach(song => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td class="song-title-col">${song.title}</td>
+                        <td>${song.artist}</td>
+                        <td><span class="genre-badge ${song.genre.toLowerCase()}">${song.genre}</span></td>
+                        <td><strong>${song.popularity}</strong></td>
+                        <td>${song.danceability.toFixed(2)}</td>
+                        <td>${song.energy.toFixed(2)}</td>
+                        <td>${song.tempo.toFixed(0)}</td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+
+            } catch (err) {
+                console.error("Error loading stats:", err);
+            }
+        }
+
+
+
+        // Handle prediction
+        document.getElementById("predict-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            
+            const payload = {
+                danceability: parseFloat(document.getElementById("danceability").value),
+                energy: parseFloat(document.getElementById("energy").value),
+                tempo: parseFloat(document.getElementById("tempo").value),
+                valence: parseFloat(document.getElementById("valence").value)
+            };
+
+            const output = document.getElementById("prediction-output");
+            const recOutput = document.getElementById("recommendation-output");
+            
+            output.innerText = "Calculando...";
+            recOutput.style.display = "none";
+
+            try {
+                const response = await fetch(`${API_URL}/api/predict`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (!response.ok) throw new Error("Error en la predicción");
+                
+                const data = await response.json();
+                
+                // Show result with animation
+                output.innerText = data.predicted_genre;
+                output.className = `predicted-genre ${data.predicted_genre.toLowerCase()}`;
+                
+                // Render recommended song details
+                if (data.recommended_song) {
+                    document.getElementById("rec-title-artist").innerText = `"${data.recommended_song.title}" - ${data.recommended_song.artist}`;
+                    document.getElementById("rec-metrics").innerHTML = `
+                        Popularidad: <strong>${data.recommended_song.popularity}</strong> | 
+                        Bailabilidad: ${data.recommended_song.danceability.toFixed(2)} | 
+                        Energía: ${data.recommended_song.energy.toFixed(2)} | 
+                        BPM: ${data.recommended_song.tempo.toFixed(0)}
+                    `;
+                    recOutput.style.display = "block";
+                }
+                
+                showToast(`Predicción finalizada: ${data.predicted_genre}`);
+
+            } catch (err) {
+                output.innerText = "Error";
+                showToast("Fallo al contactar el modelo de predicción.");
+                console.error(err);
+            }
+        });
+
+        // Handle Add Song (Data Integration)
+        document.getElementById("add-song-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            
+            const danceVal = document.getElementById("new-danceability").value.trim();
+            const energyVal = document.getElementById("new-energy").value.trim();
+            const tempoVal = document.getElementById("new-tempo").value.trim();
+            const valenceVal = document.getElementById("new-valence").value.trim();
+
+            const popVal = document.getElementById("new-popularity").value.trim();
+
+            const payload = {
+                title: document.getElementById("new-title").value,
+                artist: document.getElementById("new-artist").value,
+                genre: document.getElementById("new-genre").value,
+                popularity: popVal ? parseInt(popVal) : null,
+                danceability: danceVal ? parseFloat(danceVal) : null,
+                energy: energyVal ? parseFloat(energyVal) : null,
+                tempo: tempoVal ? parseFloat(tempoVal) : null,
+                valence: valenceVal ? parseFloat(valenceVal) : null
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/api/add_song`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (!response.ok) throw new Error("Fallo al registrar la canción");
+                
+                const data = await response.json();
+                showToast(data.message);
+                
+                // Reset form
+                document.getElementById("add-song-form").reset();
+                
+                // Reload dashboard
+                await loadStats();
+                
+                // Reload decision tree diagram and rules after retraining
+                await loadTreeInfo();
+
+            } catch (err) {
+                showToast("Error al registrar canción. Revisa los tipos de datos.");
+                console.error(err);
+            }
+        });
+
+        // Load textual rules and refresh visual tree image from API
+        async function loadTreeInfo() {
+            try {
+                // Fetch ASCII rules
+                const response = await fetch(`${API_URL}/api/tree_rules`);
+                if (response.ok) {
+                    const rulesText = await response.text();
+                    document.getElementById("tree-rules-output").innerText = rulesText;
+                } else {
+                    document.getElementById("tree-rules-output").innerText = "Fallo al cargar las reglas del árbol.";
+                }
+                
+                // Refresh image with a timestamp query to prevent browser caching
+                const treeImg = document.getElementById("tree-image-el");
+                if (treeImg) {
+                    treeImg.src = `${API_URL}/api/tree_image?t=${new Date().getTime()}`;
+                }
+            } catch (err) {
+                console.error("Error loading tree info:", err);
+            }
+        }
+
+        // Navigation Highlight & Smooth Scrolling
+        const navs = [
+            { btn: "nav-stats-btn", section: "dashboard-top" },
+            { btn: "nav-predict-btn", section: "predict-section" },
+            { btn: "nav-tree-btn", section: "tree-section" },
+            { btn: "nav-add-btn", section: "add-section" }
+        ];
+
+        navs.forEach(nav => {
+            const btnEl = document.getElementById(nav.btn);
+            if (btnEl) {
+                btnEl.addEventListener("click", (e) => {
+                    e.preventDefault(); // Prevent jumpy default anchor navigation
+                    
+                    navs.forEach(n => {
+                        const otherBtn = document.getElementById(n.btn);
+                        if (otherBtn) otherBtn.classList.remove("active");
+                    });
+                    btnEl.classList.add("active");
+                    
+                    const targetSection = document.getElementById(nav.section);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                });
+            }
+        });
+
+        // Initialize on load
+        window.addEventListener("load", () => {
+            loadStats();
+            loadTreeInfo();
+        });
+    </script>
+</body>
+</html>
